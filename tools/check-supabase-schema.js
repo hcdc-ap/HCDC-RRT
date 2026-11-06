@@ -2,7 +2,7 @@
 // Đối chiếu các bảng/cột mà frontend dùng với database Supabase THẬT.
 // CHỈ ĐỌC: mỗi truy vấn là GET ...?select=<cột>&limit=0 — không đọc/ghi dữ liệu.
 //
-//   npm run check:schema                       # dùng anon key trong js/app/core.js
+//   npm run check:schema                       # dùng anon key trong config.js
 //   RRT_TEST_EMAIL=... RRT_TEST_PASSWORD=... npm run check:schema   # đăng nhập (qua RLS)
 //   npm run check:schema -- --list             # chỉ liệt kê, không gọi mạng
 //
@@ -92,9 +92,9 @@ async function main() {
     return;
   }
 
-  const core = fs.readFileSync(path.join(ROOT, 'js/app/core.js'), 'utf8');
-  const URL_ = process.env.SUPABASE_URL || core.match(/SUPABASE_URL = '([^']+)'/)[1];
-  const ANON = process.env.SUPABASE_ANON_KEY || core.match(/SUPABASE_ANON_KEY =\s*'([^']+)'/)[1];
+  const cfg = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
+  const URL_ = process.env.SUPABASE_URL || cfg.match(/supabaseUrl:\s*'([^']+)'/)[1];
+  const ANON = process.env.SUPABASE_ANON_KEY || cfg.match(/supabaseAnonKey:\s*'([^']+)'/)[1];
   let token = ANON;
   if (process.env.RRT_TEST_EMAIL) {
     const r = await fetch(`${URL_}/auth/v1/token?grant_type=password`, {

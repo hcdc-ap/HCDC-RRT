@@ -40,9 +40,10 @@
     </div>
   </div>
 
+  <script src="config.js"></script>
   <script>
-    // ⚙️ Địa chỉ Edge Function xử lý phản hồi
-    const FUNC_URL = "https://sxzjbygiowpscyhiffqc.supabase.co/functions/v1/handle-email-callback";
+    // ⚙️ Địa chỉ Edge Function xử lý phản hồi (theo config.js)
+    const FUNC_URL = window.RRT_CONFIG.supabaseUrl + "/functions/v1/handle-email-callback";
 
     const ACTIONS = {
       confirm: { icon: "✅", title: "Xác nhận tham gia nhiệm vụ",
