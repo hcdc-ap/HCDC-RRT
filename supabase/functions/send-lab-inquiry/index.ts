@@ -27,7 +27,9 @@ const SENDER_NAME = "Hệ thống HCDC-RRT";
 // Bắt buộc đặt bằng `supabase secrets set GAS_WEBHOOK_SECRET=...` (khớp với phía Google Apps Script);
 // không còn giá trị dự phòng ghi cứng trong mã.
 const GAS_WEBHOOK_SECRET = Deno.env.get("GAS_WEBHOOK_SECRET");
-const PARTIAL_ACCEPT_URL = "https://hcdc-ap.github.io/HCDC-RRT/lab-response.html";
+// Địa chỉ gốc của giao diện RRT (có dấu / cuối). Mặc định GitHub Pages; bản tự host đặt biến môi trường RRT_WEB_URL.
+const RRT_WEB_URL = (Deno.env.get("RRT_WEB_URL") ?? "https://hcdc-ap.github.io/HCDC-RRT/").replace(/\/*$/, "/");
+const PARTIAL_ACCEPT_URL = RRT_WEB_URL + "lab-response.html";
 const postToTG = createTelegramClient(BOT_TOKEN);
 
 const DISPATCH_COLUMNS =

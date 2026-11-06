@@ -25,7 +25,9 @@ const postToTG = createTelegramClient(BOT_TOKEN);
 const LAB_DISPATCH_COLUMNS =
   "id, status, requested_sample_count, requested_test_types, test_type_id, pathogens, token_expires_at, laboratories(name), test_types(name), incidents(event_name)";
 
-const LAB_RESULT_PAGE = "https://hcdc-ap.github.io/HCDC-RRT/lab-result.html";
+// Địa chỉ gốc của giao diện RRT (có dấu / cuối). Mặc định GitHub Pages; bản tự host đặt biến môi trường RRT_WEB_URL.
+const RRT_WEB_URL = (Deno.env.get("RRT_WEB_URL") ?? "https://hcdc-ap.github.io/HCDC-RRT/").replace(/\/*$/, "/");
+const LAB_RESULT_PAGE = RRT_WEB_URL + "lab-result.html";
 const redirectResult = (status: string, msg: string) =>
   Response.redirect(
     `${LAB_RESULT_PAGE}?status=${encodeURIComponent(status)}&msg=${encodeURIComponent(msg)}`,

@@ -18,8 +18,10 @@ const supabase = createClient(
 );
 const BOT_TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN");
 const GROUP_ID = Deno.env.get("TELEGRAM_GROUP_ID");
-const WEBAPP_URL = "https://hcdc-ap.github.io/HCDC-RRT/response.html";
-const CONFIRM_PAGE = "https://hcdc-ap.github.io/HCDC-RRT/confirm.html";
+// Địa chỉ gốc của giao diện RRT (có dấu / cuối). Mặc định GitHub Pages; bản tự host đặt biến môi trường RRT_WEB_URL.
+const RRT_WEB_URL = (Deno.env.get("RRT_WEB_URL") ?? "https://hcdc-ap.github.io/HCDC-RRT/").replace(/\/*$/, "/");
+const WEBAPP_URL = RRT_WEB_URL + "response.html";
+const CONFIRM_PAGE = RRT_WEB_URL + "confirm.html";
 const postToTG = createTelegramClient(BOT_TOKEN);
 
 const redirectResult = (ok: boolean, msg: string) =>
