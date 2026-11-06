@@ -194,12 +194,13 @@
   <div id="cases" class="wrap" style="gap:28px"></div>
 </div>
 
+<script src="config.js"></script>
 <script>
 (function () {
   'use strict';
-  var SUPABASE_URL = 'https://sxzjbygiowpscyhiffqc.supabase.co';
-  // Khóa công khai (anon) — giống js/app/core.js; quyền do RLS quyết định.
-  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN4empieWdpb3dwc2N5aGlmZnFjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkyMTI4MjEsImV4cCI6MjA5NDc4ODgyMX0.Qfz4b4GBDAQV4aO-ca1WFKUM1lbCWqjhItkm1YCnm1k';
+  // Địa chỉ Supabase và khoá công khai (anon) lấy từ config.js; quyền do RLS quyết định.
+  var SUPABASE_URL = window.RRT_CONFIG.supabaseUrl;
+  var SUPABASE_ANON_KEY = window.RRT_CONFIG.supabaseAnonKey;
   var POLL_MS = 15000;
 
   var ROLES = [

@@ -153,3 +153,30 @@ test('đăng ký gửi họ tên/đơn vị/điện thoại qua metadata (không
   assert.match(login, /options:\s*\{\s*data:\s*\{\s*full_name/);
   assert.match(login, /data\.session && data\.user/);
 });
+
+test('địa chỉ Supabase và khoá anon chỉ nằm ở config.js; các trang cần nó đều nạp config.js trước', () => {
+  const cfg = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
+  assert.match(cfg, /supabaseUrl:\s*'https?:\/\/[^']+'/);
+  assert.match(cfg, /supabaseAnonKey:\s*'eyJ[^']+'/);
+
+  // Không nơi nào khác được ghi cứng địa chỉ project hoặc khoá (đổi hạ tầng chỉ cần thay config.js).
+  const files = [
+    ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')),
+    ...fs.readdirSync(path.join(ROOT, 'js/app')).filter((f) => f.endsWith('.js')).map((f) => `js/app/${f}`),
+  ];
+  for (const f of files) {
+    const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    assert.doesNotMatch(src, /[a-z0-9]{20}\.supabase\.co/, `${f}: ghi cứng địa chỉ Supabase`);
+    assert.doesNotMatch(src, /eyJhbGciOi[A-Za-z0-9._-]{40,}/, `${f}: ghi cứng khoá`);
+  }
+
+  // Trang dùng RRT_CONFIG phải nạp config.js TRƯỚC script dùng nó.
+  for (const f of files.filter((x) => x.endsWith('.html'))) {
+    const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    if (!/RRT_CONFIG|js\/app\/core\.js/.test(src)) continue;
+    const at = src.indexOf('src="config.js"');
+    assert.ok(at >= 0, `${f}: thiếu <script src="config.js">`);
+    const firstUse = Math.min(...['window.RRT_CONFIG', 'src="js/app/core.js"'].map((k) => src.indexOf(k)).filter((i) => i >= 0));
+    assert.ok(at < firstUse, `${f}: config.js phải nạp trước chỗ dùng`);
+  }
+});

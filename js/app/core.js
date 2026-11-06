@@ -46,9 +46,13 @@ rrtShared.authLinkError = null;
     return window.supabaseClient;
   }
 
-  const SUPABASE_URL = 'https://sxzjbygiowpscyhiffqc.supabase.co';
-  const SUPABASE_ANON_KEY =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN4empieWdpb3dwc2N5aGlmZnFjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkyMTI4MjEsImV4cCI6MjA5NDc4ODgyMX0.Qfz4b4GBDAQV4aO-ca1WFKUM1lbCWqjhItkm1YCnm1k';
+  // Địa chỉ Supabase và khoá anon lấy từ config.js (nạp trước core.js).
+  const RRT_CONFIG = window.RRT_CONFIG || {};
+  const SUPABASE_URL = RRT_CONFIG.supabaseUrl;
+  const SUPABASE_ANON_KEY = RRT_CONFIG.supabaseAnonKey;
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    console.error('Thiếu config.js (RRT_CONFIG.supabaseUrl / supabaseAnonKey)');
+  }
   // Biến toàn cục để lưu trữ tất cả dữ liệu từ server
   // Thêm đoạn này vào đầu script.js, ngay sau khi supabaseClient xong (nếu có) hoặc gần đầu file
   if (typeof window.appState === 'undefined') {

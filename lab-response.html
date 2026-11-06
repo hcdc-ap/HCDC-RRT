@@ -55,8 +55,9 @@
       <p>Điện thoại: 0909 408 895</p>
     </div>
   </div>
+  <script src="config.js"></script>
   <script>
-    const EDGE_FUNC_URL = "https://sxzjbygiowpscyhiffqc.supabase.co/functions/v1/handle-lab-callback";
+    const EDGE_FUNC_URL = window.RRT_CONFIG.supabaseUrl + "/functions/v1/handle-lab-callback";
     const urlParams = new URLSearchParams(window.location.search);
     const token = urlParams.get('token');
 
