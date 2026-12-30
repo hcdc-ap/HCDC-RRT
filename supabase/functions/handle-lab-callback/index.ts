@@ -13,6 +13,7 @@ import { corsHeaders } from "../_shared/cors.ts";
 import { esc } from "../_shared/html.ts";
 import { nowVN } from "../_shared/time.ts";
 import { createTelegramClient } from "../_shared/telegram.ts";
+import { rrtWebUrl } from "../_shared/web-url.ts";
 
 const supabase = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -25,8 +26,7 @@ const postToTG = createTelegramClient(BOT_TOKEN);
 const LAB_DISPATCH_COLUMNS =
   "id, status, requested_sample_count, requested_test_types, test_type_id, pathogens, token_expires_at, laboratories(name), test_types(name), incidents(event_name)";
 
-// Địa chỉ gốc của giao diện RRT (có dấu / cuối). Mặc định GitHub Pages; bản tự host đặt biến môi trường RRT_WEB_URL.
-const RRT_WEB_URL = (Deno.env.get("RRT_WEB_URL") ?? "https://hcdc-ap.github.io/HCDC-RRT/").replace(/\/*$/, "/");
+const RRT_WEB_URL = rrtWebUrl(Deno.env.get("RRT_WEB_URL"));
 const LAB_RESULT_PAGE = RRT_WEB_URL + "lab-result.html";
 const redirectResult = (status: string, msg: string) =>
   Response.redirect(
