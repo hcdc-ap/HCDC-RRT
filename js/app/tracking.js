@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', function () {
               </div>
 
               <div style="margin-top: 15px; display: flex; justify-content: space-between; align-items: end; border-top: 1px solid #eee; padding-top: 10px;">
-                   <div style="font-size: 10px; color: #888;">
+                   <div style="font-size: 10px; color: #666;">
                       <span style="font-family: monospace;">#${id.substring(
                         0,
                         8
@@ -547,7 +547,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             <div style="font-weight:bold; color:#333;">${window.escapeHtml(
                               displayName
                             )}</div>
-                            <div style="font-size:11px; color:#999;">${window.escapeHtml(
+                            <div style="font-size:11px; color:#666;">${window.escapeHtml(
                               email
                             )}</div>
                         </div>
