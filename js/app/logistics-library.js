@@ -534,7 +534,7 @@ document.addEventListener('DOMContentLoaded', function () {
                   <div class="lib-info">
                       <h4 class="lib-title">${title}</h4>
                       <p class="lib-desc" style="font-size: 0.85rem; color: #666; margin-bottom: 8px;">${description}</p>
-                      <div class="lib-meta" style="margin-bottom: 10px; font-size: 0.75rem; color: #888;">
+                      <div class="lib-meta" style="margin-bottom: 10px; font-size: 0.75rem; color: #666;">
                           <span class="badge bg-primary">${category}</span>
                           ${
                             isLink

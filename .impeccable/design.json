@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T19:12:22.033Z",
+  "title": "Design System: RRT-HCDC",
+  "extensions": {
+    "colorMeta": {
+      "teal-hcdc": {
+        "role": "primary",
+        "displayName": "Teal HCDC",
+        "canonical": "#00707F",
+        "tonalRamp": [
+          "hsl(187 80% 15%)",
+          "hsl(187 100% 26%)",
+          "hsl(187 100% 37%)",
+          "hsl(187 100% 48%)",
+          "hsl(187 95% 60%)",
+          "hsl(187 90% 72%)",
+          "hsl(187 85% 84%)",
+          "hsl(187 70% 95%)"
+        ]
+      },
+      "cam-hcdc": {
+        "role": "secondary",
+        "displayName": "Cam HCDC",
+        "canonical": "#F07D0A",
+        "tonalRamp": [
+          "hsl(30 74% 15%)",
+          "hsl(30 92% 26%)",
+          "hsl(30 92% 37%)",
+          "hsl(30 92% 48%)",
+          "hsl(30 87% 60%)",
+          "hsl(30 83% 72%)",
+          "hsl(30 78% 84%)",
+          "hsl(30 64% 95%)"
+        ]
+      },
+      "teal-khung": {
+        "role": "primary",
+        "displayName": "Teal khung",
+        "canonical": "#006a75",
+        "tonalRamp": [
+          "hsl(186 80% 15%)",
+          "hsl(186 100% 26%)",
+          "hsl(186 100% 37%)",
+          "hsl(186 100% 48%)",
+          "hsl(186 95% 60%)",
+          "hsl(186 90% 72%)",
+          "hsl(186 85% 84%)",
+          "hsl(186 70% 95%)"
+        ]
+      },
+      "cam-khung": {
+        "role": "secondary",
+        "displayName": "Cam khung",
+        "canonical": "#f26522",
+        "tonalRamp": [
+          "hsl(19 71% 15%)",
+          "hsl(19 89% 26%)",
+          "hsl(19 89% 37%)",
+          "hsl(19 89% 48%)",
+          "hsl(19 85% 60%)",
+          "hsl(19 80% 72%)",
+          "hsl(19 76% 84%)",
+          "hsl(19 62% 95%)"
+        ]
+      },
+      "xanh-bootstrap": {
+        "role": "primary",
+        "displayName": "Xanh Bootstrap (cần thay)",
+        "canonical": "#0d6efd",
+        "tonalRamp": [
+          "hsl(216 78% 15%)",
+          "hsl(216 98% 26%)",
+          "hsl(216 98% 37%)",
+          "hsl(216 98% 48%)",
+          "hsl(216 93% 60%)",
+          "hsl(216 88% 72%)",
+          "hsl(216 83% 84%)",
+          "hsl(216 69% 95%)"
+        ]
+      },
+      "nen-trang": {
+        "role": "neutral",
+        "displayName": "Nền trang",
+        "canonical": "#f5f5f5",
+        "tonalRamp": [
+          "hsl(0 0% 15%)",
+          "hsl(0 0% 26%)",
+          "hsl(0 0% 37%)",
+          "hsl(0 0% 48%)",
+          "hsl(0 0% 60%)",
+          "hsl(0 0% 72%)",
+          "hsl(0 0% 84%)",
+          "hsl(0 0% 95%)"
+        ]
+      },
+      "nen-khung": {
+        "role": "neutral",
+        "displayName": "Nền khung",
+        "canonical": "#f9f9f9",
+        "tonalRamp": [
+          "hsl(0 0% 15%)",
+          "hsl(0 0% 26%)",
+          "hsl(0 0% 37%)",
+          "hsl(0 0% 48%)",
+          "hsl(0 0% 60%)",
+          "hsl(0 0% 72%)",
+          "hsl(0 0% 84%)",
+          "hsl(0 0% 95%)"
+        ]
+      },
+      "nen-the": {
+        "role": "neutral",
+        "displayName": "Nền thẻ",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "hsl(0 0% 15%)",
+          "hsl(0 0% 26%)",
+          "hsl(0 0% 37%)",
+          "hsl(0 0% 48%)",
+          "hsl(0 0% 60%)",
+          "hsl(0 0% 72%)",
+          "hsl(0 0% 84%)",
+          "hsl(0 0% 95%)"
+        ]
+      },
+      "nen-chim": {
+        "role": "neutral",
+        "displayName": "Nền chìm",
+        "canonical": "#f8f9fa",
+        "tonalRamp": [
+          "hsl(210 14% 15%)",
+          "hsl(210 17% 26%)",
+          "hsl(210 17% 37%)",
+          "hsl(210 17% 48%)",
+          "hsl(210 16% 60%)",
+          "hsl(210 15% 72%)",
+          "hsl(210 14% 84%)",
+          "hsl(210 12% 95%)"
+        ]
+      },
+      "vien": {
+        "role": "neutral",
+        "displayName": "Viền",
+        "canonical": "#dee2e6",
+        "tonalRamp": [
+          "hsl(210 11% 15%)",
+          "hsl(210 14% 26%)",
+          "hsl(210 14% 37%)",
+          "hsl(210 14% 48%)",
+          "hsl(210 13% 60%)",
+          "hsl(210 13% 72%)",
+          "hsl(210 12% 84%)",
+          "hsl(210 10% 95%)"
+        ]
+      },
+      "muc-dam": {
+        "role": "neutral",
+        "displayName": "Mực đậm",
+        "canonical": "#342e37",
+        "tonalRamp": [
+          "hsl(280 7% 15%)",
+          "hsl(280 9% 26%)",
+          "hsl(280 9% 37%)",
+          "hsl(280 9% 48%)",
+          "hsl(280 9% 60%)",
+          "hsl(280 8% 72%)",
+          "hsl(280 8% 84%)",
+          "hsl(280 6% 95%)"
+        ]
+      },
+      "muc-tieu-de": {
+        "role": "neutral",
+        "displayName": "Mực tiêu đề",
+        "canonical": "#1a3b5d",
+        "tonalRamp": [
+          "hsl(210 45% 15%)",
+          "hsl(210 56% 26%)",
+          "hsl(210 56% 37%)",
+          "hsl(210 56% 48%)",
+          "hsl(210 53% 60%)",
+          "hsl(210 50% 72%)",
+          "hsl(210 48% 84%)",
+          "hsl(210 39% 95%)"
+        ]
+      },
+      "muc-phu": {
+        "role": "neutral",
+        "displayName": "Mực phụ",
+        "canonical": "#6c757d",
+        "tonalRamp": [
+          "hsl(208 6% 15%)",
+          "hsl(208 7% 26%)",
+          "hsl(208 7% 37%)",
+          "hsl(208 7% 48%)",
+          "hsl(208 7% 60%)",
+          "hsl(208 6% 72%)",
+          "hsl(208 6% 84%)",
+          "hsl(208 5% 95%)"
+        ]
+      },
+      "do-kich-hoat": {
+        "role": "tertiary",
+        "displayName": "Đỏ kích hoạt",
+        "canonical": "#dc3545",
+        "tonalRamp": [
+          "hsl(354 56% 15%)",
+          "hsl(354 70% 26%)",
+          "hsl(354 70% 37%)",
+          "hsl(354 70% 48%)",
+          "hsl(354 67% 60%)",
+          "hsl(354 63% 72%)",
+          "hsl(354 60% 84%)",
+          "hsl(354 49% 95%)"
+        ]
+      },
+      "xanh-xac-nhan": {
+        "role": "tertiary",
+        "displayName": "Xanh xác nhận",
+        "canonical": "#198754",
+        "tonalRamp": [
+          "hsl(152 55% 15%)",
+          "hsl(152 69% 26%)",
+          "hsl(152 69% 37%)",
+          "hsl(152 69% 48%)",
+          "hsl(152 66% 60%)",
+          "hsl(152 62% 72%)",
+          "hsl(152 59% 84%)",
+          "hsl(152 48% 95%)"
+        ]
+      },
+      "vang-cho": {
+        "role": "tertiary",
+        "displayName": "Vàng chờ",
+        "canonical": "#ffc107",
+        "tonalRamp": [
+          "hsl(45 80% 15%)",
+          "hsl(45 100% 26%)",
+          "hsl(45 100% 37%)",
+          "hsl(45 100% 48%)",
+          "hsl(45 95% 60%)",
+          "hsl(45 90% 72%)",
+          "hsl(45 85% 84%)",
+          "hsl(45 70% 95%)"
+        ]
+      },
+      "do-dang-xuat": {
+        "role": "tertiary",
+        "displayName": "Đỏ đăng xuất",
+        "canonical": "#a30000",
+        "tonalRamp": [
+          "hsl(0 80% 15%)",
+          "hsl(0 100% 26%)",
+          "hsl(0 100% 37%)",
+          "hsl(0 100% 48%)",
+          "hsl(0 95% 60%)",
+          "hsl(0 90% 72%)",
+          "hsl(0 85% 84%)",
+          "hsl(0 70% 95%)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Tiêu đề trang."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Tiêu đề hồ sơ, khối và hộp thoại."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Nội dung, nút, ô nhập, menu."
+      },
+      "table": {
+        "displayName": "Table",
+        "purpose": "Ô trong bảng dữ liệu."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Huy hiệu trạng thái ngắn."
+      }
+    },
+    "shadows": [
+      {
+        "name": "nghi",
+        "value": "0 4px 10px rgba(0, 0, 0, 0.05)",
+        "purpose": "Thẻ lúc nghỉ."
+      },
+      {
+        "name": "nang",
+        "value": "0 8px 20px rgba(0, 0, 0, 0.1)",
+        "purpose": "Thẻ bấm được khi rê chuột."
+      },
+      {
+        "name": "hop-thoai",
+        "value": "0 5px 15px rgba(0, 0, 0, 0.3)",
+        "purpose": "Modal."
+      }
+    ],
+    "motion": [
+      {
+        "name": "phan-hoi",
+        "value": "0.2s ease-in-out",
+        "purpose": "Nút, ô nhập, thẻ."
+      },
+      {
+        "name": "khung",
+        "value": "0.3s ease",
+        "purpose": "Thu gọn menu trái."
+      },
+      {
+        "name": "nhip-kich-hoat",
+        "value": "1.5s infinite",
+        "purpose": "Chỉ sự kiện đang kích hoạt."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "576px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "992px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nút chính",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Hành động chính của khối. Nền teal HCDC.",
+      "html": "<button class=\"ds-btn-primary\">Xác nhận</button>",
+      "css": ".ds-btn-primary{font-family:Ubuntu,sans-serif;font-size:16px;line-height:1.5;padding:6px 12px;border:1px solid #00707F;border-radius:6px;background:#00707F;color:#fff;cursor:pointer;transition:opacity .2s ease-in-out,box-shadow .2s ease-in-out}.ds-btn-primary:hover{opacity:.9}.ds-btn-primary:active{opacity:.8}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(0,112,127,.5)}"
+    },
+    {
+      "name": "Nút phụ",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hành động phụ như xóa bộ lọc.",
+      "html": "<button class=\"ds-btn-secondary\">Xóa lọc</button>",
+      "css": ".ds-btn-secondary{font-family:Ubuntu,sans-serif;font-size:16px;line-height:1.5;padding:6px 12px;border:1px solid #6c757d;border-radius:6px;background:#6c757d;color:#fff;cursor:pointer;transition:opacity .2s ease-in-out,box-shadow .2s ease-in-out}.ds-btn-secondary:hover{opacity:.9}.ds-btn-secondary:active{opacity:.8}.ds-btn-secondary:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(0,112,127,.5)}"
+    },
+    {
+      "name": "Nút nguy hiểm",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Kích hoạt khẩn cấp và xóa.",
+      "html": "<button class=\"ds-btn-danger\">KÍCH HOẠT (3)</button>",
+      "css": ".ds-btn-danger{font-family:Ubuntu,sans-serif;font-size:16px;line-height:1.5;padding:6px 12px;border:1px solid #dc3545;border-radius:6px;background:#dc3545;color:#fff;cursor:pointer;transition:opacity .2s ease-in-out,box-shadow .2s ease-in-out}.ds-btn-danger:hover{opacity:.9}.ds-btn-danger:active{opacity:.8}.ds-btn-danger:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(0,112,127,.5)}"
+    },
+    {
+      "name": "Ô nhập",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Ô nhập có nhãn đậm phía trên.",
+      "html": "<label class=\"ds-field\">Địa điểm trực<input class=\"ds-input\" placeholder=\"VD: Trạm Y tế phường\"></label>",
+      "css": ".ds-field{font-family:Ubuntu,sans-serif;display:block;font-weight:600;color:#333}.ds-input{font-family:Ubuntu,sans-serif;display:block;box-sizing:border-box;width:100%;margin-top:5px;font-size:16px;padding:10px;border:1px solid #dee2e6;border-radius:6px;background:#fff;color:#212529;transition:border-color .2s ease-in-out,box-shadow .2s ease-in-out}.ds-input:hover{border-color:#ced4da}.ds-input:focus-visible{outline:none;border-color:#86b7fe;box-shadow:0 0 0 4px rgba(13,110,253,.1)}"
+    },
+    {
+      "name": "Huy hiệu trạng thái",
+      "kind": "chip",
+      "description": "Trạng thái sự kiện: đang kích hoạt, đã kết thúc.",
+      "html": "<span class=\"ds-chip ds-chip-on\">Đang kích hoạt</span> <span class=\"ds-chip ds-chip-off\">Đã kết thúc</span>",
+      "css": ".ds-chip{font-family:Ubuntu,sans-serif;display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px}.ds-chip-on{background:#ffe2e5;color:#721c24;animation:ds-blink 1.5s infinite}.ds-chip-off{background:#e6f9ec;color:#155724}@keyframes ds-blink{50%{opacity:.7}}@media (prefers-reduced-motion:reduce){.ds-chip-on{animation:none}}"
+    },
+    {
+      "name": "Thẻ sự kiện",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Mở hồ sơ sự kiện; vạch trái mang màu trạng thái.",
+      "html": "<div class=\"ds-event\" tabindex=\"0\"><strong>Tên sự kiện</strong><div>Địa điểm · Thời gian</div></div>",
+      "css": ".ds-event{font-family:Ubuntu,sans-serif;background:#fff;border-radius:12px;padding:20px;border-left:6px solid #dc3545;box-shadow:0 4px 10px rgba(0,0,0,.05);cursor:pointer;color:#212529;transition:all .2s}.ds-event div{font-size:13px;color:#666;margin-top:5px}.ds-event:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,.1)}.ds-event:active{transform:none}.ds-event:focus-visible{outline:2px solid #00707F;outline-offset:2px}@media (prefers-reduced-motion:reduce){.ds-event{transition:none}.ds-event:hover{transform:none}}"
+    },
+    {
+      "name": "Thẻ số liệu",
+      "kind": "card",
+      "description": "Số đếm phản hồi trên Dashboard.",
+      "html": "<div class=\"ds-stat\"><strong>0</strong><span>Xác nhận</span></div>",
+      "css": ".ds-stat{font-family:Ubuntu,sans-serif;background:#fff;border-radius:6px;padding:16px;border-left:4px solid #198754;box-shadow:0 2px 4px rgba(0,0,0,.075);color:#212529}.ds-stat strong{display:block;font-size:24px}.ds-stat span{color:#6c757d;font-size:14px}"
+    },
+    {
+      "name": "Mục menu",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Menu trái; mục đang mở có chữ teal.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-on\" href=\"#\">Dashboard</a><a href=\"#\">Lịch trực</a></nav>",
+      "css": ".ds-nav{font-family:Ubuntu,sans-serif;background:#f9f9f9;width:220px;padding:8px 0}.ds-nav a{display:flex;align-items:center;height:40px;margin-left:6px;padding:0 20px;border:4px solid transparent;border-radius:48px 0 0 48px;color:#342e37;text-decoration:none;font-size:16px}.ds-nav a:hover,.ds-nav a.ds-on{color:#006a75}.ds-nav a.ds-on{border-color:#eee}.ds-nav a:active{opacity:.8}.ds-nav a:focus-visible{outline:2px solid #00707F;outline-offset:-2px}"
+    },
+    {
+      "name": "Tin nhắn nhật ký",
+      "kind": "custom",
+      "description": "Nhật ký trong hồ sơ sự kiện: người khác và hệ thống.",
+      "html": "<div class=\"ds-msg\">Đội đã tới hiện trường.</div><div class=\"ds-msg ds-msg-sys\">Sự kiện đã được kích hoạt</div>",
+      "css": ".ds-msg{font-family:Ubuntu,sans-serif;font-size:14px;line-height:1.4;padding:10px 15px;border-radius:15px 15px 15px 2px;background:#f0f2f5;color:#333;max-width:85%;margin-bottom:15px}.ds-msg-sys{background:#fff3cd;color:#856404;border:1px solid #ffeeba;border-radius:15px;text-align:center;max-width:none}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Bàn trực điều phối",
+    "overview": "Giao diện là một bàn trực sáng đèn. Người trực liếc qua là biết ai đã nhận, ai từ chối, ai còn chờ. Nền xám nhạt và thẻ trắng giữ yên lặng; màu mạnh chỉ lên tiếng khi có trạng thái cần đọc hoặc việc cần làm.\n\n\"Hiện đại, mượt mà, sinh động\" ở đây nghĩa là nổi nhẹ và phản hồi nhanh: thẻ nâng lên một chút khi rê chuột, thao tác đáp lại trong 0,2–0,3 giây, và chỉ sự kiện đang kích hoạt mới được nhấp nháy.\n\n**Hiện trạng cần biết.** `styles.css` nạp trước Bootstrap trong `index.html`, nên Bootstrap thắng ở các selector cùng độ ưu tiên. Muốn đổi kiểu của Bootstrap phải dùng selector mạnh hơn (`html:root`, `.btn.btn-primary`), không dùng `.btn-primary` đơn lẻ. Chủ sản phẩm đã chọn teal logo `#00707F` làm màu hành động chính (31/12/2026); nút chính, nút viền và các lớp `*-primary` của Bootstrap đã dùng màu này.",
+    "keyCharacteristics": [
+      "Khung menu và thanh trên cùng nền `#f9f9f9` ôm lấy vùng làm việc `#f5f5f5`.",
+      "Thẻ trắng, bo góc mềm, bóng nhẹ.",
+      "Vạch màu ở cạnh trái cho biết trạng thái của sự kiện, ca trực và số liệu.",
+      "Một họ chữ duy nhất: Ubuntu.",
+      "Biểu tượng Boxicons đi kèm chữ."
+    ],
+    "rules": [
+      {
+        "name": "The Đèn Báo Rule",
+        "body": "Đỏ, xanh lá và vàng chỉ dùng để báo trạng thái hoặc mức nguy hiểm, không dùng để trang trí. Trạng thái luôn có chữ đi kèm, không chỉ có màu.",
+        "section": "colors"
+      },
+      {
+        "name": "The Một Màu Hành Động Rule",
+        "body": "Mỗi màn hình chỉ có một màu cho hành động chính: teal HCDC. Không thêm sắc xanh dương mới.",
+        "section": "colors"
+      },
+      {
+        "name": "The Đọc Được Ngoài Hiện Trường Rule",
+        "body": "Nội dung cần đọc để hành động không nhỏ hơn 13px. Cỡ 10–11px hiện có chỉ dành cho nhãn ngắn, không dùng cho câu.",
+        "section": "typography"
+      },
+      {
+        "name": "The Nâng Là Bấm Được Rule",
+        "body": "Chỉ phần tử bấm được mới nâng lên khi rê chuột. Khối tĩnh giữ nguyên bóng lúc nghỉ.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Một Nhịp Đập Rule",
+        "body": "Chuyển động lặp chỉ dành cho sự kiện đang kích hoạt. Thao tác thường đáp lại trong 0,2–0,3 giây rồi dừng. Mọi chuyển động phải có phương án cho `prefers-reduced-motion`; hiện `styles.css` chưa có.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** dùng teal HCDC (#00707F) cho hành động chính ở mọi phần mới.",
+      "**Do** kèm chữ cho mọi trạng thái: \"Xác nhận\", \"Không tham gia\", \"Chờ\".",
+      "**Do** đặt vạch trái 4–6px chỉ khi nó mang màu trạng thái.",
+      "**Do** giữ thẻ trắng, bo 12px, đệm 20px trên nền `#f5f5f5`.",
+      "**Do** kiểm tra giá trị hiển thị trong trình duyệt khi sửa `.btn`, `.form-control` hoặc `.modal`, vì Bootstrap nạp sau `styles.css`.",
+      "**Do** thử bố cục ở 390px với menu 60px đang hiện."
+    ],
+    "donts": [
+      "**Don't** dùng cam HCDC (#F07D0A) cho chữ trên nền trắng; chỉ đạt 2,75:1.",
+      "**Don't** dùng chữ xám nhạt hơn `#6c757d` trên nền trắng; trên nền `#f5f5f5` dùng `#666`.",
+      "**Don't** thêm sắc xanh dương mới; `#007bff`, `#0084ff` và `#03396c` hiện có là màu cũ cần gộp dần.",
+      "**Don't** dùng nhấp nháy cho nội dung không khẩn cấp.",
+      "**Don't** mang màu của các chủ đề đăng nhập vào trong ứng dụng."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "9fd05ea2c2e6c6dc721d42aa21417f8b729bde8f97e73275e6465dc1db178ada"
+  }
+}

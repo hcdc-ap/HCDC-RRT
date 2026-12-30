@@ -500,13 +500,13 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="msg ${side}" style="margin-bottom: 12px; display: flex; flex-direction: ${
             side === 'right' ? 'column' : 'column'
           }; align-items: ${side === 'right' ? 'flex-end' : 'flex-start'};">
-          <div class="msg-sender" style="font-size: 11px; opacity: 0.7; margin-bottom: 4px; ${
+          <div class="msg-sender" style="font-size: 11px; margin-bottom: 4px; ${
             side === 'right' ? 'text-align: right' : 'text-align: left'
           };">
             ${window.escapeHtml(displayName)}${senderTag}
           </div>
           ${htmlContent}
-          <div class="msg-time" style="font-size: 10px; opacity: 0.5; margin-top: 4px; ${
+          <div class="msg-time" style="font-size: 10px; opacity: 0.7; margin-top: 4px; ${
             side === 'right' ? 'text-align: right' : 'text-align: left'
           }">
             ${new Date(log.created_at).toLocaleTimeString('vi-VN', {
