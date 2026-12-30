@@ -744,3 +744,46 @@ SELECT rrt_test.login('00000000-0000-0000-0000-0000000000fe');
 SELECT rrt_test.eq('tài khoản chưa duyệt: không đọc được dòng nào',
   (SELECT count(*) FROM public.lab_dispatch_log WHERE id::text LIKE '70000000-%'), 0);
 RESET ROLE;
+
+-- ============================================================================
+\echo '--- Supabase Advisor: quyền gọi hàm (migration 20261231000000) ---'
+SELECT rrt_test.eq('anon không gọi được hàm SECURITY DEFINER nào của RRT',
+  (SELECT count(*) FROM pg_proc p WHERE p.pronamespace = 'public'::regnamespace AND p.prosecdef
+     AND p.proname NOT LIKE 'lims\_%' AND p.proname NOT LIKE 'st\_%' AND has_function_privilege('anon', p.oid, 'EXECUTE')), 0);
+SELECT rrt_test.eq('không ai gọi trực tiếp được hàm trigger SECURITY DEFINER',
+  (SELECT count(*) FROM pg_proc p WHERE p.pronamespace = 'public'::regnamespace AND p.prosecdef
+     AND p.proname NOT LIKE 'lims\_%' AND p.prorettype = 'trigger'::regtype AND has_function_privilege('authenticated', p.oid, 'EXECUTE')), 0);
+SELECT rrt_test.eq('người đăng nhập vẫn gọi được mọi hàm mà policy dùng',
+  (SELECT count(*) FROM pg_proc p WHERE p.pronamespace = 'public'::regnamespace
+     AND NOT has_function_privilege('authenticated', p.oid, 'EXECUTE')
+     AND EXISTS (SELECT 1 FROM pg_policies pol WHERE coalesce(pol.qual, '') || coalesce(pol.with_check, '') ~ ('\m' || p.proname || '\M'))), 0);
+-- Policy tự truy vấn bảng của chính nó: lỗi 42P17 ngay khi một policy đọc của bảng có truy vấn con
+SELECT rrt_test.eq('không policy nào tự truy vấn lại bảng của chính nó',
+  (SELECT count(*) FROM pg_policies WHERE schemaname = 'public'
+     AND coalesce(qual, '') || ' ' || coalesce(with_check, '') ~ ('(FROM|JOIN)[ (]+' || tablename || '\M')), 0);
+ALTER POLICY p_self_select ON public.profiles USING (id = (SELECT auth.uid()));  -- dạng đang dùng trên production
+SET ROLE authenticated;
+SELECT rrt_test.login('00000000-0000-0000-0000-00000000000a');
+SELECT rrt_test.allowed('Quản trị cập nhật được hồ sơ người khác', $$UPDATE public.profiles SET phone = '1' WHERE email = 's1@t.vn'$$);
+SELECT rrt_test.login('00000000-0000-0000-0000-000000000001');
+SELECT rrt_test.allowed('nhân viên tự sửa được hồ sơ', $$UPDATE public.profiles SET phone = '2' WHERE id = auth.uid()$$);
+SELECT rrt_test.login('00000000-0000-0000-0000-0000000000a1');
+SELECT rrt_test.allowed('ward A sửa được hồ sơ phường mình', $$UPDATE public.profiles SET phone = '3' WHERE email = 's1@t.vn'$$);
+SELECT rrt_test.denied('ward A không đổi được vai trò', $$UPDATE public.profiles SET role = 'admin' WHERE email = 's1@t.vn'$$);
+SELECT rrt_test.denied('ward A không chuyển được người sang phường khác', $$UPDATE public.profiles SET workplace_ward = 'Phường B' WHERE email = 's1@t.vn'$$);
+SELECT rrt_test.denied('ward A không phong được Leader', $$UPDATE public.profiles SET position = 'Leader' WHERE email = 's1@t.vn'$$);
+SELECT rrt_test.denied('ward A không phong được leader viết thường', $$UPDATE public.profiles SET position = ' leader' WHERE email = 's1@t.vn'$$);
+SELECT rrt_test.denied('ward A không sửa được hồ sơ phường B', $$UPDATE public.profiles SET phone = '4' WHERE email = 's3@t.vn'$$);
+RESET ROLE;
+-- Bảng thay cho spatial_ref_sys của PostGIS: cùng kiểu chặn ghi
+CREATE TABLE rrt_test.he_toa_do (srid int);
+INSERT INTO rrt_test.he_toa_do VALUES (1);
+GRANT ALL ON rrt_test.he_toa_do TO anon, authenticated;
+CREATE TRIGGER t BEFORE INSERT OR UPDATE OR DELETE OR TRUNCATE ON rrt_test.he_toa_do
+  FOR EACH STATEMENT EXECUTE FUNCTION public.rrt_block_api_write();
+SET ROLE anon;
+SELECT rrt_test.eq('anon vẫn đọc được bảng hệ toạ độ', (SELECT count(*) FROM rrt_test.he_toa_do), 1);
+SELECT rrt_test.eq('anon không sửa được bảng hệ toạ độ', rrt_test.exec('UPDATE rrt_test.he_toa_do SET srid = 2'), -1);
+SELECT rrt_test.eq('anon không TRUNCATE được bảng hệ toạ độ', rrt_test.exec('TRUNCATE rrt_test.he_toa_do'), -1);
+RESET ROLE;
+SELECT rrt_test.allowed('chủ database vẫn sửa được bảng hệ toạ độ', 'UPDATE rrt_test.he_toa_do SET srid = 1');
