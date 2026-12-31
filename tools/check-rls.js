@@ -20,9 +20,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const core = fs.readFileSync(path.join(ROOT, 'js/app/core.js'), 'utf8');
-const URL_ = core.match(/SUPABASE_URL = '([^']+)'/)[1];
-const ANON = process.env.SUPABASE_ANON_KEY || core.match(/SUPABASE_ANON_KEY =\s*'([^']+)'/)[1];
+const cfg = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
+const URL_ = process.env.SUPABASE_URL || cfg.match(/supabaseUrl:\s*'([^']+)'/)[1];
+const ANON = process.env.SUPABASE_ANON_KEY || cfg.match(/supabaseAnonKey:\s*'([^']+)'/)[1];
 const { RRT_TEST_EMAIL: EMAIL, RRT_TEST_PASSWORD: PASSWORD } = process.env;
 
 // ---- Đọc schema: danh sách bảng + policy ----

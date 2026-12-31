@@ -13,6 +13,7 @@ import { corsHeaders } from "../_shared/cors.ts";
 import { esc } from "../_shared/html.ts";
 import { nowVN } from "../_shared/time.ts";
 import { createTelegramClient } from "../_shared/telegram.ts";
+import { rrtWebUrl } from "../_shared/web-url.ts";
 
 const supabase = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -25,7 +26,8 @@ const postToTG = createTelegramClient(BOT_TOKEN);
 const LAB_DISPATCH_COLUMNS =
   "id, status, requested_sample_count, requested_test_types, test_type_id, pathogens, token_expires_at, laboratories(name), test_types(name), incidents(event_name)";
 
-const LAB_RESULT_PAGE = "https://hcdc-ap.github.io/HCDC-RRT/lab-result.html";
+const RRT_WEB_URL = rrtWebUrl(Deno.env.get("RRT_WEB_URL"));
+const LAB_RESULT_PAGE = RRT_WEB_URL + "lab-result.html";
 const redirectResult = (status: string, msg: string) =>
   Response.redirect(
     `${LAB_RESULT_PAGE}?status=${encodeURIComponent(status)}&msg=${encodeURIComponent(msg)}`,

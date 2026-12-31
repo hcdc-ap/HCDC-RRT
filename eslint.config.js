@@ -11,6 +11,7 @@ const globals = require('globals');
 
 const APP_FILES = [
   'auth-helpers.js',
+  'config.js',
   'team-response-stats.js',
   'huong-dan-data.js',
   'huong-dan-engine.js',

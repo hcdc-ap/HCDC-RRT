@@ -10,6 +10,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 import { esc } from "../_shared/html.ts";
 import { fmtVN } from "../_shared/time.ts";
 import { createTelegramClient } from "../_shared/telegram.ts";
+import { rrtWebUrl } from "../_shared/web-url.ts";
 import { escapeIlike } from "../_shared/postgrest.ts";
 
 const supabase = createClient(
@@ -18,8 +19,9 @@ const supabase = createClient(
 );
 const BOT_TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN");
 const GROUP_ID = Deno.env.get("TELEGRAM_GROUP_ID");
-const WEBAPP_URL = "https://hcdc-ap.github.io/HCDC-RRT/response.html";
-const CONFIRM_PAGE = "https://hcdc-ap.github.io/HCDC-RRT/confirm.html";
+const RRT_WEB_URL = rrtWebUrl(Deno.env.get("RRT_WEB_URL"));
+const WEBAPP_URL = RRT_WEB_URL + "response.html";
+const CONFIRM_PAGE = RRT_WEB_URL + "confirm.html";
 const postToTG = createTelegramClient(BOT_TOKEN);
 
 const redirectResult = (ok: boolean, msg: string) =>

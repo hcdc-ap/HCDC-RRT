@@ -12,6 +12,7 @@ import { corsHeaders } from "../_shared/cors.ts";
 import { esc } from "../_shared/html.ts";
 import { fmtVN } from "../_shared/time.ts";
 import { createTelegramClient } from "../_shared/telegram.ts";
+import { rrtWebUrl } from "../_shared/web-url.ts";
 import { requireRrtAdmin } from "../_shared/auth.ts";
 import { fetchWithTimeout } from "../_shared/http.ts";
 
@@ -27,7 +28,8 @@ const SENDER_NAME = "Hệ thống HCDC-RRT";
 // Bắt buộc đặt bằng `supabase secrets set GAS_WEBHOOK_SECRET=...` (khớp với phía Google Apps Script);
 // không còn giá trị dự phòng ghi cứng trong mã.
 const GAS_WEBHOOK_SECRET = Deno.env.get("GAS_WEBHOOK_SECRET");
-const PARTIAL_ACCEPT_URL = "https://hcdc-ap.github.io/HCDC-RRT/lab-response.html";
+const RRT_WEB_URL = rrtWebUrl(Deno.env.get("RRT_WEB_URL"));
+const PARTIAL_ACCEPT_URL = RRT_WEB_URL + "lab-response.html";
 const postToTG = createTelegramClient(BOT_TOKEN);
 
 const DISPATCH_COLUMNS =
