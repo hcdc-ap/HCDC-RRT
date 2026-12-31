@@ -787,3 +787,12 @@ SELECT rrt_test.eq('anon không sửa được bảng hệ toạ độ', rrt_tes
 SELECT rrt_test.eq('anon không TRUNCATE được bảng hệ toạ độ', rrt_test.exec('TRUNCATE rrt_test.he_toa_do'), -1);
 RESET ROLE;
 SELECT rrt_test.allowed('chủ database vẫn sửa được bảng hệ toạ độ', 'UPDATE rrt_test.he_toa_do SET srid = 1');
+-- Bộ đếm lượt xem: gọi từ web chỉ tăng đúng 1, không đặt được số tuỳ ý
+INSERT INTO public.website_stats (id, total_views) VALUES (1, 10) ON CONFLICT (id) DO UPDATE SET total_views = 10;
+SET ROLE anon;
+SELECT rrt_test.eq('lượt xem tăng 1 khi mở web', public.increment_page_view(), 11);
+SELECT rrt_test.exec('UPDATE public.website_stats SET total_views = 999999 WHERE id = 1');
+SELECT rrt_test.eq('không đặt được số lượt xem tuỳ ý', (SELECT total_views FROM public.website_stats WHERE id = 1), 12);
+RESET ROLE;
+SELECT rrt_test.allowed('chủ database vẫn chỉnh được bộ đếm', 'UPDATE public.website_stats SET total_views = 5 WHERE id = 1');
+SELECT rrt_test.eq('bộ đếm nhận số do chủ database đặt', (SELECT total_views FROM public.website_stats WHERE id = 1), 5);
