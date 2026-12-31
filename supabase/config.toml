@@ -423,3 +423,16 @@ verify_jwt = false
 verify_jwt = false
 [functions.auth-log]
 verify_jwt = false
+
+# --- Liên kết trong email, webhook Telegram và hàm gửi cho phòng xét nghiệm: người gọi không mang JWT
+# (kiểm bằng mã một lần/secret) hoặc hàm tự kiểm tra quyền trong mã. Bật lại sẽ hỏng nút trong email. ---
+[functions.handle-email-callback]
+verify_jwt = false
+[functions.handle-lab-callback]
+verify_jwt = false
+[functions.telegram-bot-handler]
+verify_jwt = false
+[functions.send-lab-inquiry]
+verify_jwt = false
+[functions.notify-lab-result]
+verify_jwt = false
