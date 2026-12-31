@@ -1480,7 +1480,7 @@
         // Cập nhật giao diện thành "Đang chờ"
         const slot = document.getElementById('disp-action-' + lab.lab_id);
         if (slot) {
-          slot.innerHTML = `<button class="btn btn-info btn-sm w-100 disabled text-white">
+          slot.innerHTML = `<button class="btn btn-info btn-sm w-100 disabled">
                               <i class='bx bx-time'></i> Đang chờ PXN phản hồi...
                             </button>`;
         }
@@ -1564,7 +1564,7 @@
         window.showToast(`✅ Đã gửi yêu cầu tới ${lab.lab_name}`, 'success');
 
       if (slot) {
-        slot.innerHTML = `<button class="btn btn-info btn-sm w-100 disabled text-white">
+        slot.innerHTML = `<button class="btn btn-info btn-sm w-100 disabled">
                             <i class='bx bx-time'></i> Đang chờ PXN phản hồi...
                           </button>`;
       }
@@ -1765,7 +1765,7 @@
 
           let btnHtml = '';
           if (displayStatus === 'inquiry_sent') {
-            btnHtml = `<button class="btn btn-info btn-sm w-100 disabled text-white"><i class='bx bx-time'></i> Đang chờ PXN...</button>`;
+            btnHtml = `<button class="btn btn-info btn-sm w-100 disabled"><i class='bx bx-time'></i> Đang chờ PXN...</button>`;
           } else if (displayStatus === 'accepted') {
             if (role.isAdmin && payloadStr) {
               btnHtml = `<button class="btn btn-success btn-sm w-100 shadow-sm" onclick='window.confirmDispatch(${payloadStr})'><i class='bx bx-rocket'></i> Chốt điều phối (Đủ mẫu)</button>`;

@@ -913,7 +913,7 @@ document.addEventListener('DOMContentLoaded', function () {
             </td>
             <td data-label="Action" class="text-center">
                 <div class="btn-group" role="group">
-                    <button type="button" class="btn btn-sm btn-info text-white" onclick="viewReport('${
+                    <button type="button" class="btn btn-sm btn-info" onclick="viewReport('${
                       jsAttr(report.id)
                     }')" title="Xem & Cập nhật">
                         <i class='bx bx-show-alt'></i>
